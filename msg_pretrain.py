@@ -10,7 +10,7 @@ def parse_args():
 
     # ----- training setup
     parser.add_argument('--epoch', default=200, type=int)
-    parser.add_argument('--pretrain_dataset', default='/data/hyspecnet-GlobalGWPCA', type=str)
+    parser.add_argument('--pretrain_dataset', default='./data/hyspecnet-GlobalGWPCA', type=str)
     parser.add_argument('--device', default="cuda:0", type=str)
     parser.add_argument('--pretrain_num', default=100000, type=int)
     parser.add_argument('--keep_weights', default=1, type=int)
@@ -28,6 +28,7 @@ def parse_args():
     parser.add_argument('--mode', default='pretrain', type=str)
     parser.add_argument('--channel_num', default=128, type=int)
     parser.add_argument('--crop_size', default=7, type=int)
+    parser.add_argument('--stride', default=7, type=int)
     parser.add_argument('--patch_size', default=1, type=int)
     parser.add_argument('--encoder_depth', default=6, type=int)
     parser.add_argument('--decoder_depth', default=4, type=int)
@@ -62,7 +63,7 @@ if __name__ == '__main__':
             base_folder=args.pretrain_dataset,
             npy_pattern='*.npy',
             sample_size=args.crop_size,
-            stride=args.crop_size,
+            stride=args.stride,
             batch_size=args.batch_size,
             shuffle=True,
             num_workers=0,

@@ -37,6 +37,7 @@ def parse_args():
     parser.add_argument('--mode', default='finetune', type=str)
     parser.add_argument('--channel_num', default=128, type=int)
     parser.add_argument('--crop_size', default=7, type=int)
+    parser.add_argument('--stride', default=7, type=int)
     parser.add_argument('--patch_size', default=1, type=int)
     parser.add_argument('--encoder_depth', default=6, type=int)
     parser.add_argument('--decoder_depth', default=4, type=int)
@@ -89,6 +90,10 @@ def run_one_dataset(args, dataset_name):
         set_seed(run_seed)
         device = torch.device(args.device if torch.cuda.is_available() else "cpu")
         print(f"Using device: {device}")
+        if dataset_name == "Houston":
+            args.stride = 2
+        else:
+            args.stride = 7
 
         # Build dataloaders
         train_loader, val_loader, test_loader = build_finetune_loader(
@@ -98,7 +103,7 @@ def run_one_dataset(args, dataset_name):
             gt_key=args.gt_key,
             patch_size=args.crop_size,
             batch_size=args.batch_size,
-            stride=args.crop_size,
+            stride=args.stride,
             shuffle=False,
             normalize=True,
             applyPCA=True,

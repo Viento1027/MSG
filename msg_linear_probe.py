@@ -37,6 +37,7 @@ def parse_args():
     parser.add_argument('--mode', default='linear_probe', type=str)
     parser.add_argument('--channel_num', default=128, type=int)
     parser.add_argument('--crop_size', default=7, type=int)
+    parser.add_argument('--stride', default=7, type=int)
     parser.add_argument('--patch_size', default=1, type=int)
     parser.add_argument('--encoder_depth', default=6, type=int)
     parser.add_argument('--decoder_depth', default=4, type=int)
@@ -102,7 +103,7 @@ def run_one_dataset(args, dataset_name):
             gt_key=args.gt_key,
             patch_size=args.crop_size,
             batch_size=args.batch_size,
-            stride=args.crop_size,
+            stride=args.stride,
             shuffle=True,
             normalize=True,
             applyPCA=True,
